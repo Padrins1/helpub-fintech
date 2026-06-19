@@ -1,0 +1,157 @@
+/* =============================================
+   Help Ub — Fintech Dashboard
+   style.css
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ── Reset & Base ─────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --brand-blue:   #2563eb;   /* primary */
+  --brand-mid:    #1e40af;   /* darker blue */
+  --brand-light:  #dbeafe;   /* soft blue bg */
+  --text-main:    #1e293b;
+  --text-sub:     #94a3b8;
+  --surface:      #ffffff;
+  --bg:           #f1f5f9;
+  --border:       #e2e8f0;
+  --green:        #22c55e;
+  --red:          #f87171;
+  --amber:        #fbbf24;
+  --sidebar-w:    224px;
+  --radius-card:  16px;
+}
+
+html { font-size: 15px; }
+body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text-main); }
+
+/* ── Sidebar ──────────────────────────────── */
+.sidebar {
+  width: var(--sidebar-w);
+  display: none; /* hidden on mobile */
+}
+
+@media (min-width: 768px) {
+  .sidebar { display: flex; }
+  .mobile-header { display: none !important; }
+  .mobile-nav { display: none !important; }
+  .main-content { margin-left: var(--sidebar-w); }
+}
+
+/* ── Nav items ────────────────────────────── */
+.nav-item {
+  transition: background 0.15s, color 0.15s;
+}
+.nav-item.active {
+  background: var(--brand-light);
+  color: var(--brand-blue);
+}
+.nav-item:hover:not(.active) {
+  background: #f8fafc;
+}
+
+/* ── Balance card gradient ────────────────── */
+.balance-card {
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 45%, #1e40af 100%);
+  min-height: 210px;
+}
+
+/* Decorative blobs */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.18;
+  background: white;
+  pointer-events: none;
+}
+.blob-1 {
+  width: 280px; height: 280px;
+  top: -100px; right: -60px;
+}
+.blob-2 {
+  width: 160px; height: 160px;
+  bottom: -60px; left: 60px;
+}
+
+/* ── Balance amount ───────────────────────── */
+.balance-amount {
+  letter-spacing: -0.03em;
+}
+
+/* ── Quick action buttons ─────────────────── */
+.action-btn {
+  background: rgba(255,255,255, 0.15);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.25);
+  backdrop-filter: blur(8px);
+  transition: background 0.2s, transform 0.1s;
+  border-radius: 10px;
+}
+.action-btn:hover {
+  background: rgba(255,255,255,0.25);
+  transform: translateY(-1px);
+}
+.action-btn:active {
+  transform: translateY(0);
+}
+
+/* ── Summary cards ────────────────────────── */
+.summary-card {
+  transition: box-shadow 0.2s, transform 0.15s;
+}
+.summary-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.07);
+}
+
+/* ── Main content padding ─────────────────── */
+.main-content {
+  padding-top: 0;
+}
+
+@media (max-width: 767px) {
+  /* account for fixed mobile header */
+  .main-content { padding-top: 56px; }
+  /* account for bottom nav */
+  .main-content { padding-bottom: 64px; }
+}
+
+/* ── Investment bars ──────────────────────── */
+.inv-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+.inv-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.5s ease;
+}
+
+/* ── Avatar ───────────────────────────────── */
+.avatar-circle {
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+/* ── Mobile nav ───────────────────────────── */
+.mobile-nav {
+  padding-bottom: env(safe-area-inset-bottom, 8px);
+}
+
+/* ── Scrollbar (subtle) ───────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* ── Focus ring ───────────────────────────── */
+*:focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 2px; }
+
+/* ── Reduced motion ───────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, .action-btn, .summary-card { transition: none !important; animation: none !important; }
+}
